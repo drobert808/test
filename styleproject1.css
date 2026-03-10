@@ -1,0 +1,360 @@
+.project-hero {
+    padding: 160px 60px 80px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    margin-bottom: 64px;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: var(--ink);
+}
+
+.back-link .arrow {
+    transition: transform 0.2s;
+}
+
+.back-link:hover .arrow {
+    transform: translateX(-4px);
+}
+
+.project-eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: up 0.9s cubic-bezier(.22, 1, .36, 1) 0.1s forwards;
+}
+
+.project-title {
+    font-size: clamp(44px, 6vw, 80px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 48px;
+    max-width: 760px;
+    opacity: 0;
+    animation: up 0.9s cubic-bezier(.22, 1, .36, 1) 0.25s forwards;
+}
+
+.project-title em {
+    font-style: italic;
+    color: var(--amber);
+}
+
+/* META ROW */
+.project-meta-row {
+    display: flex;
+    gap: 60px;
+    flex-wrap: wrap;
+    padding: 32px 0;
+    border-top: 1px solid var(--faint);
+    border-bottom: 1px solid var(--faint);
+    margin-bottom: 0;
+    opacity: 0;
+    animation: up 0.9s cubic-bezier(.22, 1, .36, 1) 0.4s forwards;
+}
+
+.meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.meta-key {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.meta-val {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--ink);
+}
+
+/* COVER IMAGE */
+.project-cover {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    object-fit: cover;
+    display: block;
+    background: var(--faint);
+    /* ── EDIT: replace src with your cover image path ── */
+}
+
+.project-cover-placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    background: var(--faint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+/* CONTENT */
+.project-content {
+    padding: 100px 60px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: start;
+}
+
+.content-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    position: sticky;
+    top: 100px;
+}
+
+.content-body {
+    font-size: 20px;
+    line-height: 1.85;
+    color: var(--muted);
+}
+
+.content-body p+p {
+    margin-top: 28px;
+}
+
+.content-body strong {
+    color: var(--ink);
+    font-weight: 400;
+}
+
+/* IMAGE GRID */
+.image-section {
+    padding: 0 60px 100px;
+}
+
+.image-section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 40px;
+}
+
+/* 2-column image grid */
+.img-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+/* Full-width single image */
+.img-grid-1 {
+    margin-bottom: 16px;
+}
+
+/* 3-column image grid */
+.img-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.img-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ── EDIT: replace src on each <img> with your image paths ── */
+.img-wrap img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    background: var(--faint);
+}
+
+.img-wrap img[data-aspect="square"] {
+    aspect-ratio: 1 / 1;
+}
+
+.img-wrap img[data-aspect="landscape"] {
+    aspect-ratio: 4 / 3;
+}
+
+.img-wrap img[data-aspect="wide"] {
+    aspect-ratio: 16 / 9;
+}
+
+.img-wrap img[data-aspect="tall"] {
+    aspect-ratio: 3 / 4;
+}
+
+.img-caption {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+}
+
+/* RESULTS */
+.results-section {
+    padding: 0 60px 100px;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--faint);
+}
+
+.result-item {
+    padding: 40px 40px 40px 0;
+    border-bottom: 1px solid var(--faint);
+    border-right: 1px solid var(--faint);
+}
+
+.result-item:nth-child(3n) {
+    border-right: none;
+    padding-left: 40px;
+    padding-right: 0;
+}
+
+.result-item:nth-child(3n+2) {
+    padding-left: 40px;
+}
+
+.result-num {
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.result-num em {
+    font-style: italic;
+    color: var(--amber);
+}
+
+.result-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* NEXT PROJECT NAV */
+.project-nav {
+    border-top: 1px solid var(--faint);
+    padding: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.project-nav-back {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.nav-hint {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.nav-title {
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    color: var(--ink);
+    transition: color 0.2s;
+}
+
+.nav-title:hover {
+    color: var(--amber);
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .project-hero {
+        padding: 120px 24px 60px;
+    }
+
+    .project-meta-row {
+        gap: 32px;
+    }
+
+    .project-content {
+        padding: 72px 24px;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .content-label {
+        position: static;
+    }
+
+    .image-section {
+        padding: 0 24px 72px;
+    }
+
+    .img-grid-2,
+    .img-grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .results-section {
+        padding: 0 24px 72px;
+    }
+
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .result-item,
+    .result-item:nth-child(n) {
+        padding: 32px 0 !important;
+        border-right: none !important;
+    }
+
+    .project-nav {
+        padding: 40px 24px;
+        flex-direction: column;
+        gap: 32px;
+        align-items: flex-start;
+    }
+}

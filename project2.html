@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bachelor's Thesis — ing. Robert</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@300;400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        /* ── PROJECT PAGE EXTRAS ── */
+
+        .project-hero {
+            padding: 160px 60px 80px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--mono);
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            text-decoration: none;
+            margin-bottom: 64px;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--ink);
+        }
+
+        .back-link .arrow {
+            transition: transform 0.2s;
+        }
+
+        .back-link:hover .arrow {
+            transform: translateX(-4px);
+        }
+
+        .project-eyebrow {
+            font-family: var(--mono);
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: up 0.9s cubic-bezier(.22, 1, .36, 1) 0.1s forwards;
+        }
+
+        .project-title {
+            font-size: clamp(40px, 5.5vw, 72px);
+            font-weight: 300;
+            line-height: 1.05;
+            letter-spacing: -0.01em;
+            margin-bottom: 48px;
+            max-width: 760px;
+            opacity: 0;
+            animation: up 0.9s cubic-bezier(.22, 1, .36, 1) 0.25s forwards;
+        }
+
+        .project-title em {
+            font-style: italic;
+            color: var(--amber);
+        }
+
+        /* META ROW */
+        .project-meta-row {
+            display: flex;
+            gap: 60px;
+            flex-wrap: wrap;
+            padding: 32px 0;
+            border-top: 1px solid var(--faint);
+            border-bottom: 1px solid var(--faint);
+            margin-bottom: 0;
+            opacity: 0;
+            animation: up 0.9s cubic-bezier(.22, 1, .36, 1) 0.4s forwards;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .meta-key {
+            font-family: var(--mono);
+            font-size: 10px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .meta-val {
+            font-size: 16px;
+            font-weight: 300;
+            color: var(--ink);
+        }
+
+        /* COVER IMAGE */
+        .project-cover {
+            width: 100%;
+            aspect-ratio: 16 / 7;
+            object-fit: cover;
+            display: block;
+            background: var(--faint);
+            /* ── EDIT: replace src with your cover image path ── */
+        }
+
+        .project-cover-placeholder {
+            width: 100%;
+            aspect-ratio: 16 / 7;
+            background: var(--faint);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--mono);
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+
+        /* CONTENT */
+        .project-content {
+            padding: 100px 60px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .content-label {
+            font-family: var(--mono);
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--muted);
+            position: sticky;
+            top: 100px;
+        }
+
+        .content-body {
+            font-size: 18px;
+            line-height: 1.85;
+            color: var(--muted);
+        }
+
+        .content-body p+p {
+            margin-top: 28px;
+        }
+
+        .content-body strong {
+            color: var(--ink);
+            font-weight: 400;
+        }
+
+        /* IMAGE GRID */
+        .image-section {
+            padding: 0 60px 100px;
+        }
+
+        .image-section-label {
+            font-family: var(--mono);
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 40px;
+        }
+
+        /* 2-column image grid */
+        .img-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        /* Full-width single image */
+        .img-grid-1 {
+            margin-bottom: 16px;
+        }
+
+        /* 3-column image grid */
+        .img-grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .img-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* ── EDIT: replace src on each <img> with your image paths ── */
+        .img-wrap img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+            background: var(--faint);
+        }
+
+        .img-wrap img[data-aspect="square"] {
+            aspect-ratio: 1 / 1;
+        }
+
+        .img-wrap img[data-aspect="landscape"] {
+            aspect-ratio: 4 / 3;
+        }
+
+        .img-wrap img[data-aspect="wide"] {
+            aspect-ratio: 16 / 9;
+        }
+
+        .img-wrap img[data-aspect="tall"] {
+            aspect-ratio: 3 / 4;
+        }
+
+        .img-caption {
+            font-family: var(--mono);
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+        }
+
+        /* RESULTS */
+        .results-section {
+            padding: 0 60px 100px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid var(--faint);
+        }
+
+        .result-item {
+            padding: 40px 40px 40px 0;
+            border-bottom: 1px solid var(--faint);
+            border-right: 1px solid var(--faint);
+        }
+
+        .result-item:nth-child(3n) {
+            border-right: none;
+            padding-left: 40px;
+            padding-right: 0;
+        }
+
+        .result-item:nth-child(3n+2) {
+            padding-left: 40px;
+        }
+
+        .result-num {
+            font-size: clamp(36px, 4vw, 52px);
+            font-weight: 300;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .result-num em {
+            font-style: italic;
+            color: var(--amber);
+        }
+
+        .result-label {
+            font-family: var(--mono);
+            font-size: 10px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* NEXT PROJECT NAV */
+        .project-nav {
+            border-top: 1px solid var(--faint);
+            padding: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .project-nav-back {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-hint {
+            font-family: var(--mono);
+            font-size: 10px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .nav-title {
+            font-size: 22px;
+            font-weight: 300;
+            letter-spacing: -0.01em;
+            text-decoration: none;
+            color: var(--ink);
+            transition: color 0.2s;
+        }
+
+        .nav-title:hover {
+            color: var(--amber);
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            .project-hero {
+                padding: 120px 24px 60px;
+            }
+
+            .project-meta-row {
+                gap: 32px;
+            }
+
+            .project-content {
+                padding: 72px 24px;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .content-label {
+                position: static;
+            }
+
+            .image-section {
+                padding: 0 24px 72px;
+            }
+
+            .img-grid-2,
+            .img-grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .results-section {
+                padding: 0 24px 72px;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .result-item,
+            .result-item:nth-child(n) {
+                padding: 32px 0 !important;
+                border-right: none !important;
+            }
+
+            .project-nav {
+                padding: 40px 24px;
+                flex-direction: column;
+                gap: 32px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">ing. Robert</a>
+        <ul class="nav-links">
+            <li><a href="index.html#intro">Introduction</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="project-hero">
+        <a href="index.html#projects" class="back-link">
+            <span class="arrow">←</span> All projects
+        </a>
+
+        <p class="project-eyebrow">004 — Bachelor's Thesis</p>
+        <h1 class="project-title">Full-cycle mechanical<br><em>design.</em></h1>
+
+        <div class="project-meta-row">
+            <div class="meta-item">
+                <span class="meta-key">Year</span>
+                <!-- ── EDIT: change year ── -->
+                <span class="meta-val">2024</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-key">Type</span>
+                <!-- ── EDIT: change project type ── -->
+                <span class="meta-val">Academic / Research</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-key">Tools</span>
+                <!-- ── EDIT: list your tools ── -->
+                <span class="meta-val">SolidWorks · ANSYS · MATLAB</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-key">Scope</span>
+                <!-- ── EDIT: change scope ── -->
+                <span class="meta-val">Design, Simulation, Documentation</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- COVER IMAGE -->
+    <!-- ── EDIT: replace the placeholder below with: <img src="your-cover.jpg" alt="Project cover" class="project-cover"> ── -->
+    <div class="project-cover-placeholder">Cover image — replace src in project1.html</div>
+
+    <hr style="margin: 0 60px;">
+
+    <!-- OVERVIEW -->
+    <section class="project-content reveal">
+        <div class="content-grid">
+            <span class="content-label">Overview</span>
+            <div class="content-body">
+                <!-- ── EDIT: replace with your thesis overview ── -->
+                <p>This thesis presents a <strong>full-cycle mechanical design</strong> — from concept definition and
+                    parametric CAD modelling through structural simulation and manufacturing documentation.</p>
+                <p>The project addresses [describe the engineering problem here]. The goal was to develop a solution
+                    that
+                    balances structural performance, material efficiency, and producibility within real manufacturing
+                    constraints.</p>
+                <p>Simulation-driven iteration allowed rapid validation of design choices before committing to physical
+                    prototypes, significantly reducing development time and cost.</p>
+            </div>
+        </div>
+    </section>
+
+    <hr style="margin: 0 60px;">
+
+    <!-- IMAGE GRID — ROW 1: two images side by side -->
+    <section class="image-section reveal">
+        <p class="image-section-label">Process</p>
+
+        <div class="img-grid-2">
+            <div class="img-wrap">
+                <!-- ── EDIT: replace src with your image path. data-aspect options: square | landscape | wide | tall ── -->
+                <img src="" alt="CAD model overview" data-aspect="landscape"
+                    onerror="this.style.minHeight='240px';this.removeAttribute('src')">
+                <span class="img-caption">CAD model — full assembly</span>
+            </div>
+            <div class="img-wrap">
+                <img src="" alt="Detail view" data-aspect="landscape"
+                    onerror="this.style.minHeight='240px';this.removeAttribute('src')">
+                <span class="img-caption">Detail view — critical joint</span>
+            </div>
+        </div>
+
+        <!-- ROW 2: full-width image -->
+        <div class="img-grid-1">
+            <div class="img-wrap">
+                <img src="" alt="FEA stress plot" data-aspect="wide"
+                    onerror="this.style.minHeight='320px';this.removeAttribute('src')">
+                <span class="img-caption">FEA — von Mises stress distribution under peak load</span>
+            </div>
+        </div>
+
+        <!-- ROW 3: three images -->
+        <div class="img-grid-3">
+            <div class="img-wrap">
+                <img src="" alt="Prototype photo" data-aspect="square"
+                    onerror="this.style.minHeight='200px';this.removeAttribute('src')">
+                <span class="img-caption">Prototype — iteration 1</span>
+            </div>
+            <div class="img-wrap">
+                <img src="" alt="Detail photo" data-aspect="square"
+                    onerror="this.style.minHeight='200px';this.removeAttribute('src')">
+                <span class="img-caption">Assembly detail</span>
+            </div>
+            <div class="img-wrap">
+                <img src="" alt="Final result" data-aspect="square"
+                    onerror="this.style.minHeight='200px';this.removeAttribute('src')">
+                <span class="img-caption">Final configuration</span>
+            </div>
+        </div>
+    </section>
+
+    <hr style="margin: 0 60px;">
+
+    <!-- APPROACH -->
+    <section class="project-content reveal">
+        <div class="content-grid">
+            <span class="content-label">Approach</span>
+            <div class="content-body">
+                <!-- ── EDIT: describe your methodology ── -->
+                <p>The design process began with a <strong>functional requirements analysis</strong>, establishing load
+                    cases,
+                    geometric constraints, and material candidates. Parametric modelling in SolidWorks enabled rapid
+                    geometry
+                    iteration.</p>
+                <p>Structural validation was performed using <strong>FEA in ANSYS</strong>, covering static load cases
+                    and
+                    fatigue life estimation. CFD analysis was used to [describe if applicable].</p>
+                <p>Final deliverables included a complete set of <strong>production drawings</strong> with GD&T
+                    annotations
+                    per ISO 2768, a full BOM, and an engineering report detailing all design decisions and calculation
+                    evidence.</p>
+            </div>
+        </div>
+    </section>
+
+    <hr style="margin: 0 60px;">
+
+    <!-- RESULTS -->
+    <section class="results-section reveal">
+        <p class="image-section-label">Results</p>
+        <div class="results-grid">
+            <div class="result-item">
+                <!-- ── EDIT: replace numbers and labels ── -->
+                <div class="result-num">X<em>%</em></div>
+                <div class="result-label">Weight reduction achieved</div>
+            </div>
+            <div class="result-item">
+                <div class="result-num">X<em>×</em></div>
+                <div class="result-label">Safety factor under peak load</div>
+            </div>
+            <div class="result-item">
+                <div class="result-num">X<em>+</em></div>
+                <div class="result-label">Design iterations validated</div>
+            </div>
+        </div>
+    </section>
+
+    <hr style="margin: 0 60px;">
+
+    <!-- BOTTOM NAV -->
+    <div class="project-nav">
+        <div class="project-nav-back">
+            <span class="nav-hint">Back to</span>
+            <a href="index.html#projects" class="nav-title">← All Projects</a>
+        </div>
+        <div>
+            <!-- ── EDIT: link to next project when ready ── -->
+            <div class="project-nav-back" style="text-align:right;">
+                <span class="nav-hint">Next project</span>
+                <a href="#" class="nav-title" style="opacity:0.3; pointer-events:none;">Coming soon →</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <span class="footer-text">© Robert D.</span>
+        <div class="footer-avail">
+            <div class="dot"></div>
+            Available for opportunities
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+
+</body>
+
+</html>

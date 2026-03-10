@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bachelor's Thesis — ing. Robert</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@300;400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="styleproject1.css" />
+
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">ing. Robert</a>
+        <ul class="nav-links">
+            <li><a href="index.html#intro">Introduction</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="project-hero">
+        <a href="index.html#projects" class="back-link">
+            <span class="arrow">←</span> All projects
+        </a>
+
+        <p class="project-eyebrow">001 — Bachelor's Thesis</p>
+        <h1 class="project-title">Full-cycle mechanical<br><em>design.</em></h1>
+
+        <div class="project-meta-row">
+            <div class="meta-item">
+                <span class="meta-key">Year</span>
+                <!-- ── EDIT: change year ── -->
+                <span class="meta-val">2024</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-key">Type</span>
+                <!-- ── EDIT: change project type ── -->
+                <span class="meta-val">Academic / Research</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-key">Tools</span>
+                <!-- ── EDIT: list your tools ── -->
+                <span class="meta-val">SolidWorks · ANSYS · MATLAB</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-key">Scope</span>
+                <!-- ── EDIT: change scope ── -->
+                <span class="meta-val">Design, Simulation, Documentation</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- COVER IMAGE -->
+    <!-- ── EDIT: replace the placeholder below with: <img src="your-cover.jpg" alt="Project cover" class="project-cover"> ── -->
+    <div class="project-cover-placeholder">Cover image — replace src in project1.html</div>
+
+    <hr style="margin: 0 60px;">
+
+    <!-- OVERVIEW -->
+    <section class="project-content reveal">
+        <div class="content-grid">
+            <span class="content-label">Overview</span>
+            <div class="content-body">
+                <!-- ── EDIT: replace with your thesis overview ── -->
+                <p>This thesis presents a <strong>full-cycle mechanical design</strong> — from concept definition and
+                    parametric CAD modelling through structural simulation and manufacturing documentation.</p>
+                <p>The project addresses [describe the engineering problem here]. The goal was to develop a solution
+                    that
+                    balances structural performance, material efficiency, and producibility within real manufacturing
+                    constraints.</p>
+                <p>Simulation-driven iteration allowed rapid validation of design choices before committing to physical
+                    prototypes, significantly reducing development time and cost.</p>
+            </div>
+        </div>
+    </section>
+
+    <hr style="margin: 0 60px;">
+
+    <!-- IMAGE GRID — ROW 1: two images side by side -->
+    <section class="image-section reveal">
+        <p class="image-section-label">Process</p>
+
+        <div class="img-grid-2">
+            <div class="img-wrap">
+                <!-- ── EDIT: replace src with your image path. data-aspect options: square | landscape | wide | tall ── -->
+                <img src="" alt="CAD model overview" data-aspect="landscape"
+                    onerror="this.style.minHeight='240px';this.removeAttribute('src')">
+                <span class="img-caption">CAD model — full assembly</span>
+            </div>
+            <div class="img-wrap">
+                <img src="" alt="Detail view" data-aspect="landscape"
+                    onerror="this.style.minHeight='240px';this.removeAttribute('src')">
+                <span class="img-caption">Detail view — critical joint</span>
+            </div>
+        </div>
+
+        <!-- ROW 2: full-width image -->
+        <div class="img-grid-1">
+            <div class="img-wrap">
+                <img src="" alt="FEA stress plot" data-aspect="wide"
+                    onerror="this.style.minHeight='320px';this.removeAttribute('src')">
+                <span class="img-caption">FEA — von Mises stress distribution under peak load</span>
+            </div>
+        </div>
+
+        <!-- ROW 3: three images -->
+        <div class="img-grid-3">
+            <div class="img-wrap">
+                <img src="" alt="Prototype photo" data-aspect="square"
+                    onerror="this.style.minHeight='200px';this.removeAttribute('src')">
+                <span class="img-caption">Prototype — iteration 1</span>
+            </div>
+            <div class="img-wrap">
+                <img src="" alt="Detail photo" data-aspect="square"
+                    onerror="this.style.minHeight='200px';this.removeAttribute('src')">
+                <span class="img-caption">Assembly detail</span>
+            </div>
+            <div class="img-wrap">
+                <img src="" alt="Final result" data-aspect="square"
+                    onerror="this.style.minHeight='200px';this.removeAttribute('src')">
+                <span class="img-caption">Final configuration</span>
+            </div>
+        </div>
+    </section>
+
+    <hr style="margin: 0 60px;">
+
+    <!-- APPROACH -->
+    <section class="project-content reveal">
+        <div class="content-grid">
+            <span class="content-label">Approach</span>
+            <div class="content-body">
+                <!-- ── EDIT: describe your methodology ── -->
+                <p>The design process began with a <strong>functional requirements analysis</strong>, establishing load
+                    cases,
+                    geometric constraints, and material candidates. Parametric modelling in SolidWorks enabled rapid
+                    geometry
+                    iteration.</p>
+                <p>Structural validation was performed using <strong>FEA in ANSYS</strong>, covering static load cases
+                    and
+                    fatigue life estimation. CFD analysis was used to [describe if applicable].</p>
+                <p>Final deliverables included a complete set of <strong>production drawings</strong> with GD&T
+                    annotations
+                    per ISO 2768, a full BOM, and an engineering report detailing all design decisions and calculation
+                    evidence.</p>
+            </div>
+        </div>
+    </section>
+
+    <hr style="margin: 0 60px;">
+
+    <!-- RESULTS -->
+    <section class="results-section reveal">
+        <p class="image-section-label">Results</p>
+        <div class="results-grid">
+            <div class="result-item">
+                <!-- ── EDIT: replace numbers and labels ── -->
+                <div class="result-num">X<em>%</em></div>
+                <div class="result-label">Weight reduction achieved</div>
+            </div>
+            <div class="result-item">
+                <div class="result-num">X<em>×</em></div>
+                <div class="result-label">Safety factor under peak load</div>
+            </div>
+            <div class="result-item">
+                <div class="result-num">X<em>+</em></div>
+                <div class="result-label">Design iterations validated</div>
+            </div>
+        </div>
+    </section>
+
+    <hr style="margin: 0 60px;">
+
+    <!-- BOTTOM NAV -->
+    <div class="project-nav">
+        <div class="project-nav-back">
+            <span class="nav-hint">Back to</span>
+            <a href="index.html#projects" class="nav-title">← All Projects</a>
+        </div>
+        <div>
+            <!-- ── EDIT: link to next project when ready ── -->
+            <div class="project-nav-back" style="text-align:right;">
+                <span class="nav-hint">Next project</span>
+                <a href="#" class="nav-title" style="opacity:0.3; pointer-events:none;">Coming soon →</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <span class="footer-text">© Robert D.</span>
+        <div class="footer-avail">
+            <div class="dot"></div>
+            Available for opportunities
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+
+</body>
+
+</html>
